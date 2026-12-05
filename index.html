@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>八戸三春公式サイト｜小説家・作品紹介</title>
+
+<meta name="description" content="小説家・八戸三春の公式サイト。闇のメトロノーム、煽りスキルMAXのメスガキ、夢狩りのマリアンヌ、婚約破棄された社内SEなどの作品を紹介します。">
+
+<meta name="author" content="八戸三春">
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f4f1f8;
+  color: #302c42;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN",
+  "Noto Serif JP", serif;
+  line-height: 1.9;
+}
+
+header {
+  background: linear-gradient(135deg, #242139, #494063);
+  color: white;
+  text-align: center;
+  padding: 85px 20px 70px;
+}
+
+header h1 {
+  font-size: 48px;
+  letter-spacing: 12px;
+  font-weight: normal;
+  margin: 15px 0;
+}
+
+.english {
+  font-family: Georgia, serif;
+  color: #c3ac80;
+  font-size: 13px;
+  letter-spacing: 5px;
+}
+
+.roman-name {
+  font-family: Georgia, serif;
+  color: #dcd4ec;
+  font-size: 18px;
+  letter-spacing: 4px;
+}
+
+.gold-line {
+  width: 180px;
+  height: 1px;
+  background: #c3ac80;
+  margin: 25px auto;
+}
+
+.catchcopy {
+  font-size: 19px;
+  letter-spacing: 2px;
+  color: #e6dfef;
+}
+
+nav {
+  background: #302c50;
+  text-align: center;
+  padding: 16px;
+  border-top: 1px solid #635876;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  display: inline-block;
+  color: #e6dfef;
+  text-decoration: none;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin: 5px 20px;
+}
+
+nav a:hover {
+  color: #c3ac80;
+}
+
+main {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 25px;
+}
+
+section {
+  margin-bottom: 65px;
+  scroll-margin-top: 90px;
+}
+
+.section-title {
+  color: #302c50;
+  text-align: center;
+  font-size: 30px;
+  font-weight: normal;
+  letter-spacing: 5px;
+  margin-bottom: 5px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #786a90;
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-top: 0;
+}
+
+.section-line {
+  width: 60px;
+  height: 1px;
+  background: #b39b70;
+  margin: 20px auto 35px;
+}
+
+.introduction {
+  background: white;
+  text-align: center;
+  padding: 35px;
+  border: 1px solid #ded7e8;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.work-card {
+  background: white;
+  border: 1px solid #ded7e8;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 15px rgba(40,30,65,0.06);
+  transition: transform 0.3s;
+}
+
+.work-card:hover {
+  transform: translateY(-4px);
+}
+
+.cover {
+  min-height: 310px;
+  padding: 35px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.cover h3 {
+  font-size: 34px;
+  font-weight: normal;
+  letter-spacing: 5px;
+  color: white;
+  margin: 20px 0;
+}
+
+.cover-genre {
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.cover-author {
+  font-size: 15px;
+  letter-spacing: 3px;
+  margin-top: 20px;
+}
+
+.dark-metronome {
+  background: linear-gradient(145deg, #151725, #353b60);
+  color: #b7bedc;
+}
+
+.mesugaki {
+  background: linear-gradient(145deg, #51233c, #9a5279);
+  color: #f1d9ac;
+}
+
+.marianne {
+  background: linear-gradient(145deg, #121c22, #354e50);
+  color: #c3d4cb;
+}
+
+.system-engineer {
+  background: linear-gradient(145deg, #263751, #60618d);
+  color: #e5d8ee;
+}
+
+.cover-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: #242139;
+}
+
+.work-content {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.genre {
+  display: inline-block;
+  align-self: flex-start;
+  background: #eee9f5;
+  color: #61547e;
+  padding: 4px 13px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.work-title {
+  font-size: 21px;
+  line-height: 1.7;
+  color: #302c50;
+  margin: 18px 0;
+}
+
+.work-description {
+  font-size: 15px;
+  color: #625b70;
+  flex-grow: 1;
+}
+
+.platform {
+  color: #786a90;
+  font-size: 13px;
+}
+
+.read-button {
+  display: block;
+  background: #302c50;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  padding: 13px 15px;
+  margin-top: 18px;
+  letter-spacing: 1px;
+  transition: background 0.3s;
+}
+
+.read-button:hover {
+  background: #61547e;
+}
+
+.profile-box {
+  background: white;
+  border: 1px solid #ded7e8;
+  padding: 45px;
+  text-align: center;
+}
+
+.profile-name {
+  font-size: 30px;
+  letter-spacing: 5px;
+  color: #302c50;
+  font-weight: normal;
+}
+
+.profile-text {
+  max-width: 720px;
+  margin: 20px auto;
+}
+
+.links-box {
+  background: white;
+  padding: 30px;
+  text-align: center;
+  border: 1px solid #ded7e8;
+}
+
+.links-box a {
+  display: inline-block;
+  text-decoration: none;
+  color: #302c50;
+  border: 1px solid #a69abf;
+  padding: 13px 30px;
+  margin: 10px;
+}
+
+.links-box a:hover {
+  background: #eee9f5;
+}
+
+.back-top {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.back-top a {
+  color: #61547e;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+footer {
+  background: #302c50;
+  color: #dcd4ec;
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+footer p {
+  margin: 7px 0;
+}
+
+@media (max-width: 650px) {
+
+  header {
+    padding: 60px 15px 45px;
+  }
+
+  header h1 {
+    font-size: 36px;
+    letter-spacing: 7px;
+  }
+
+  .english {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .catchcopy {
+    font-size: 15px;
+  }
+
+  nav a {
+    margin: 5px 8px;
+    font-size: 12px;
+  }
+
+  main {
+    padding: 0 15px;
+    margin-top: 30px;
+  }
+
+  .works-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .cover {
+    min-height: 250px;
+  }
+
+  .cover h3 {
+    font-size: 28px;
+  }
+
+  .work-title {
+    font-size: 19px;
+  }
+
+  .section-title {
+    font-size: 25px;
+  }
+
+  .profile-box {
+    padding: 25px;
+  }
+
+  .introduction {
+    padding: 25px 15px;
+  }
+}
+
+</style>
+</head>
+
+<body id="top">
+
+<header>
+
+  <p class="english">
+    NOVELIST — OFFICIAL WEBSITE
+  </p>
+
+  <h1>八戸三春</h1>
+
+  <p class="roman-name">
+    YATO MIHARU
+  </p>
+
+  <div class="gold-line"></div>
+
+  <p class="catchcopy">
+    物語は、ひとつの世界にとどまらない。
+  </p>
+
+</header>
+
+<nav>
+
+  <a href="#top">HOME</a>
+
+  <a href="#works">WORKS</a>
+
+  <a href="#profile">PROFILE</a>
+
+  <a href="#links">LINKS</a>
+
+</nav>
+
+<main>
+
+<section id="home">
+
+  <div class="introduction">
+
+    <p>
+      八戸三春公式サイトへようこそ。
+    </p>
+
+    <p>
+      現代ファンタジー、異世界転生、
+      ホラー、現代恋愛。
+    </p>
+
+    <p>
+      ジャンルの境界を越えて紡がれる、
+      四つの異なる物語の世界をお楽しみください。
+    </p>
+
+  </div>
+
+</section>
+
+<section id="works">
+
+  <h2 class="section-title">WORKS</h2>
+
+  <p class="section-subtitle">作品紹介</p>
+
+  <div class="section-line"></div>
+
+  <div class="works-grid">
+
+    <!-- 作品1：闇のメトロノーム -->
+
+    <article class="work-card">
+
+      <div class="cover dark-metronome">
+
+        <span class="cover-genre">
+          CONTEMPORARY FANTASY
+        </span>
+
+        <h3>闇の<br>メトロノーム</h3>
+
+        <span class="cover-author">
+          八戸三春
+        </span>
+
+      </div>
+
+      <div class="work-content">
+
+        <span class="genre">
+          現代ファンタジー
+        </span>
+
+        <h3 class="work-title">
+          闇のメトロノーム
+        </h3>
+
+        <p class="work-description">
+          通称「闇メト」。
+          現代ファンタジー作品。
+        </p>
+
+        <p class="platform">
+          掲載サイト：カクヨム
+        </p>
+
+        <a class="read-button"
+        href="https://kakuyomu.jp/works/16818023214150225368"
+        target="_blank"
+        rel="noopener noreferrer">
+
+          カクヨムで読む →
+
+        </a>
+
+      </div>
+
+    </article>
+
+    <!-- 作品2：メスガキ -->
+
+    <article class="work-card">
+
+      <div class="cover mesugaki">
+
+        <span class="cover-genre">
+          ISEKAI FANTASY
+        </span>
+
+        <h3>煽りスキル<br>MAXのメスガキ</h3>
+
+        <span class="cover-author">
+          八戸三春
+        </span>
+
+      </div>
+
+      <div class="work-content">
+
+        <span class="genre">
+          異世界転生
+        </span>
+
+        <h3 class="work-title">
+          煽りスキルMAXのメスガキ、
+          異世界で無双するも時々敗北する件
+        </h3>
+
+        <p class="work-description">
+          通称「メスガキ」。
+          異世界転生ファンタジー作品。
+        </p>
+
+        <p class="platform">
+          掲載サイト：カクヨム
+        </p>
+
+        <a class="read-button"
+        href="https://kakuyomu.jp/works/16818093094135323398"
+        target="_blank"
+        rel="noopener noreferrer">
+
+          カクヨムで読む →
+
+        </a>
+
+      </div>
+
+    </article>
+
+    <!-- 作品3：夢狩りのマリアンヌ -->
+
+    <article class="work-card">
+
+      <div class="cover marianne">
+
+        <span class="cover-genre">
+          HORROR
+        </span>
+
+        <h3>夢狩りの<br>マリアンヌ</h3>
+
+        <span>―眠り死にの村―</span>
+
+        <span class="cover-author">
+          八戸三春
+        </span>
+
+      </div>
+
+      <div class="work-content">
+
+        <span class="genre">
+          ホラー
+        </span>
+
+        <h3 class="work-title">
+          夢狩りのマリアンヌ
+          ―眠り死にの村―
+        </h3>
+
+        <p class="work-description">
+          通称「夢狩り」。
+          ホラー作品。
+        </p>
+
+        <p class="platform">
+          掲載サイト：カクヨム
+        </p>
+
+        <a class="read-button"
+        href="https://kakuyomu.jp/works/11054822667877083012"
+        target="_blank"
+        rel="noopener noreferrer">
+
+          カクヨムで読む →
+
+        </a>
+
+      </div>
+
+    </article>
+
+    <!-- 作品4：社内SE -->
+
+    <article class="work-card">
+
+      <div class="cover system-engineer">
+
+        <span class="cover-genre">
+          CONTEMPORARY ROMANCE
+        </span>
+
+        <h3>婚約破棄された<br>社内SE</h3>
+
+        <span>AI × 現代恋愛</span>
+
+        <span class="cover-author">
+          八戸三春
+        </span>
+
+      </div>
+
+      <div class="work-content">
+
+        <span class="genre">
+          現代恋愛
+        </span>
+
+        <h3 class="work-title">
+          婚約破棄された社内SEですが、
+          私が作ったAIを止めたら
+          元勤務先が崩壊しました
+        </h3>
+
+        <p class="work-description">
+          通称「社内SE」。
+          AIを題材とした現代恋愛作品。
+        </p>
+
+        <p class="platform">
+          掲載サイト：GoodNovel
+        </p>
+
+        <a class="read-button"
+        href="https://www.goodnovel.com/book/婚約破棄された社内SEですが-私が作ったAIを止めたら元勤務先が崩壊しました_31001462489"
+        target="_blank"
+        rel="noopener noreferrer">
+
+          GoodNovelで読む →
+
+        </a>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+<section id="profile">
+
+  <h2 class="section-title">PROFILE</h2>
+
+  <p class="section-subtitle">著者紹介</p>
+
+  <div class="section-line"></div>
+
+  <div class="profile-box">
+
+    <h3 class="profile-name">
+      八戸三春
+    </h3>
+
+    <p class="roman-name"
+    style="color:#786a90;">
+      YATO MIHARU
+    </p>
+
+    <div class="section-line"></div>
+
+    <div class="profile-text">
+
+      <p>
+        小説家。
+      </p>
+
+      <p>
+        現代ファンタジー、異世界転生、
+        ホラー、現代恋愛など、
+        幅広いジャンルの小説を執筆。
+      </p>
+
+      <p>
+        カクヨム、GoodNovelにて
+        作品を発表しています。
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="links">
+
+  <h2 class="section-title">LINKS</h2>
+
+  <p class="section-subtitle">関連リンク</p>
+
+  <div class="section-line"></div>
+
+  <div class="links-box">
+
+    <a href="https://kakuyomu.jp/users/YatoMiharu"
+    target="_blank"
+    rel="noopener noreferrer">
+
+      カクヨム 著者ページ →
+
+    </a>
+
+    <a href="https://www.goodnovel.com/book/婚約破棄された社内SEですが-私が作ったAIを止めたら元勤務先が崩壊しました_31001462489"
+    target="_blank"
+    rel="noopener noreferrer">
+
+      GoodNovel 掲載作品 →
+
+    </a>
+
+  </div>
+
+</section>
+
+<div class="back-top">
+
+  <a href="#top">
+    ↑ BACK TO TOP
+  </a>
+
+</div>
+
+</main>
+
+<footer>
+
+  <p>
+    八戸三春公式サイト
+  </p>
+
+  <p>
+    YATO MIHARU OFFICIAL WEBSITE
+  </p>
+
+  <p>
+    © 2026 八戸三春 All Rights Reserved.
+  </p>
+
+</footer>
+
+</body>
+</html>
